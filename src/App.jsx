@@ -44,11 +44,17 @@ function App() {
       return
     }
 
+    const parsedAmount = Number(amount)
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      alert('Please enter an amount greater than zero')
+      return
+    }
+
     const newTransaction = {
       id: Date.now(),
       payer,
       description,
-      amount: parseFloat(amount),
+      amount: parsedAmount,
       sharedWith,
     }
 
@@ -262,6 +268,8 @@ function App() {
 
             <input
               type="number"
+              min="0.01"
+              step="0.01"
               placeholder="Amount"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
